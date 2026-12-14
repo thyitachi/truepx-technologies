@@ -6,6 +6,20 @@
       ]
     }
   },
+  "Amazon S3": {
+    "dom": {
+      "img[src*='.amazonaws.com/']": {
+        "attributes": {
+          "src": "^(?:https?:)?//(?:[\\w.-]+\\.)?s3(?:[.-][a-z0-9-]+)?\\.amazonaws\\.com/"
+        }
+      },
+      "source[src*='.amazonaws.com/']": {
+        "attributes": {
+          "src": "^(?:https?:)?//(?:[\\w.-]+\\.)?s3(?:[.-][a-z0-9-]+)?\\.amazonaws\\.com/"
+        }
+      }
+    }
+  },
   "Amazon Web Services": {
     "remove": {
       "scripts": [

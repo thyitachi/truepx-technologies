@@ -14,6 +14,45 @@
       }
     ]
   },
+  "Amazon S3": {
+    "markers": [
+      {
+        "rule": "dom img[src*='.amazonaws.com/']: src ^(?:https?:)?//(?:[\\w.-]+\\.)?s3(?:[.-][a-z0-9-]+)?\\.amazonaws\\.com/",
+        "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html"
+      },
+      {
+        "rule": "dom source[src*='.amazonaws.com/']: src ^(?:https?:)?//(?:[\\w.-]+\\.)?s3(?:[.-][a-z0-9-]+)?\\.amazonaws\\.com/",
+        "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html"
+      }
+    ],
+    "positive": [
+      {
+        "url": "https://lyric.tech/",
+        "checked": "2026-12-14",
+        "found": "https://lyric-website-files.s3.us-east-1.amazonaws.com/web-media/herocubes.mp4"
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/airbnb",
+        "checked": "2026-12-14",
+        "found": "https://bookface-images.s3.amazonaws.com/small_logos/3e9a0092bee2ccf926e650e59c06503ec6b9ee65.png"
+      },
+      {
+        "url": "https://ballotpedia.org/Main_Page",
+        "checked": "2026-12-14",
+        "found": "https://ballotpedia.s3.us-east-1.amazonaws.com/images/bp-logo-sm.svg"
+      }
+    ],
+    "negative": [
+      {
+        "found": "https://media2.dev.to/dynamic/image/quality=100/https://dev-to-uploads.s3.amazonaws.com/uploads/logos/resized_logo_UQww2soKuUsjaOGNB38o.png",
+        "why": "DEV's logo through its image proxy (https://dev.to/): the address's host is media2.dev.to, and the S3 address in its path is only where that proxy fetches the file. The proxy answers the browser (server: BunnyCDN, the PNG sent as WebP), so nothing on the page is served from an S3 endpoint. The selector takes the address, since it holds .amazonaws.com/; the pattern doesn't, since it reads the host at the start"
+      },
+      {
+        "found": "https://pi.tedcdn.com/r/talkstar-assets.s3.amazonaws.com/production/talks/talk_195513/2b05938d-7416-4076-9dfb-b3d35256d825/AP_3.jpg",
+        "why": "a talk's thumbnail through TED's image proxy (https://www.ted.com/talks): the host is pi.tedcdn.com, and the S3 host at the start of its path names the bucket that proxy reads. The proxy answers the browser (nginx behind Varnish), not S3"
+      }
+    ]
+  },
   "Amazon Web Services": {
     "removed": [
       {
