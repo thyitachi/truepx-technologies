@@ -654,6 +654,45 @@
       }
     ]
   },
+  "Google Font API": {
+    "markers": [
+      {
+        "rule": "dom link[href*='fonts.g']:not([rel~='preconnect' i]):not([rel~='dns-prefetch' i]): href fonts\\.(?:googleapis|google|gstatic)\\.com",
+        "source": "https://developers.google.com/fonts/docs/getting_started"
+      }
+    ],
+    "positive": [
+      {
+        "url": "https://getbootstrap.com/",
+        "checked": "2026-12-28",
+        "found": "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap"
+      },
+      {
+        "url": "https://angular.dev/",
+        "checked": "2026-12-28",
+        "found": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&family=DM+Mono:ital@0;1&display=swap"
+      }
+    ],
+    "negative": [
+      {
+        "found": "https://fonts.bunny.net/css?family=fira-code:400|jetbrains-mono:400,500&display=swap",
+        "why": "Bunny Fonts, a copy of the Google Fonts API served by Bunny’s own CDN (https://livewire.laravel.com/ links it as a stylesheet, 28 Dec 2026): the same kind of address and query, but nothing comes from Google"
+      }
+    ],
+    "removed": [
+      {
+        "rule": "dom link[href*='fonts.g']:",
+        "misfired": [
+          {
+            "url": "https://excalidraw.com/",
+            "checked": "2026-12-28",
+            "found": "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin/>",
+            "why": "a preconnect, which only opens a connection early: excalidraw.com links no Google Fonts stylesheet, and no file came from fonts.gstatic.com or fonts.googleapis.com when it loaded. Its fonts are its own"
+          }
+        ]
+      }
+    ]
+  },
   "Hermes": {
     "removed": [
       {

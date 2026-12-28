@@ -148,6 +148,20 @@
       ]
     }
   },
+  "Google Font API": {
+    "remove": {
+      "dom": [
+        "link[href*='fonts.g']"
+      ]
+    },
+    "dom": {
+      "link[href*='fonts.g']:not([rel~='preconnect' i]):not([rel~='dns-prefetch' i])": {
+        "attributes": {
+          "href": "fonts\\.(?:googleapis|google|gstatic)\\.com"
+        }
+      }
+    }
+  },
   "Hermes": {
     "remove": {
       "text": [
