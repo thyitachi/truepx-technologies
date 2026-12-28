@@ -58,6 +58,13 @@
       ]
     }
   },
+  "Cybot": {
+    "remove": {
+      "dom": [
+        "div#CybotCookiebotDialog"
+      ]
+    }
+  },
   "DHL": {
     "remove": {
       "text": [

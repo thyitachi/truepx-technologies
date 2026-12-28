@@ -225,6 +225,21 @@
       }
     ]
   },
+  "Cybot": {
+    "removed": [
+      {
+        "rule": "dom div#CybotCookiebotDialog:",
+        "misfired": [
+          {
+            "url": "https://lyric.tech/",
+            "checked": "2026-12-28",
+            "found": "div#CybotCookiebotDialog",
+            "why": "Cookiebot’s own consent banner, which Cookiebot’s script (consent.cookiebot.com, Cookiebot.version 1) builds, so Cookiebot is already listed from that script. Cybot is the company that made Cookiebot: one banner was listed as two technologies"
+          }
+        ]
+      }
+    ]
+  },
   "DHL": {
     "removed": [
       {
